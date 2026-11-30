@@ -116,7 +116,6 @@ class CAParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityPar
         binding.rrlArrears.setOnClickListener(this)
         binding.rflOnSitePayment.setOnClickListener(this)
         binding.rflAbnormalReport.setOnClickListener(this)
-        binding.rflPrepaid.setOnClickListener(this)
         binding.rflPrintNotice.setOnClickListener(this)
         binding.tvFreePark.setOnClickListener(this)
     }
@@ -168,22 +167,6 @@ class CAParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityPar
                     .withString(ARouterMap.FREE_PARK_BUSINESS_ID, feeInfo.businessId)
                     .withString(ARouterMap.FREE_PARK_CAR_COLOR, feeInfo.plateColor.toString())
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).navigation()
-            }
-
-            R.id.rfl_prepaid -> {
-                if (this@CAParkingSpaceActivity::feeInfo.isInitialized) {
-                    if (feeInfo.prepayMoney!! > 0) {
-                        ToastUtil.showMiddleToast("已付金额大于0")
-                    } else if (System.currentTimeMillis() - feeInfo.arrivedTime!! > 1000 * 60 * 60
-                    ) {
-                        ToastUtil.showMiddleToast("在停时间超过1小时")
-                    } else {
-                        ARouter.getInstance().build(ARouterMap.CA_PREPAID).withString(ARouterMap.PREPAID_CARLICENSE, carLicense)
-                            .withString(ARouterMap.PREPAID_CARCOLOR, carColor)
-                            .withString(ARouterMap.PREPAID_PARKING_NO, parkingNo)
-                            .withString(ARouterMap.PREPAID_ORDER_NO, orderNo).navigation()
-                    }
-                }
             }
 
             R.id.rfl_printNotice -> {

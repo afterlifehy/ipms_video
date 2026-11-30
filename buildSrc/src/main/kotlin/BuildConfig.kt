@@ -5,8 +5,8 @@ object BuildConfig {
     const val minSdk = 23
     const val targetSdk = 33
 
-    const val versionCode = 30061
-    const val versionName = "2.4.18"
+    const val versionCode = 30062
+    const val versionName = "2.4.19"
 
     const val testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

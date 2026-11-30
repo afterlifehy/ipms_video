@@ -220,8 +220,8 @@
             </com.aries.ui.view.radius.RadiusFrameLayout>
 
             <com.aries.ui.view.radius.RadiusFrameLayout
-                android:id="@+id/rfl_prepaid"
                 android:layout_width="@dimen/dp_0"
+                android:visibility="invisible"
                 android:layout_height="match_parent"
                 android:layout_marginStart="@dimen/dp_6"
                 android:layout_weight="1"
@@ -237,7 +237,6 @@
                     android:drawableStart="@mipmap/ic_prepay"
                     android:drawablePadding="@dimen/dp_5"
                     android:gravity="center"
-                    android:text="@string/预支付"
                     android:textColor="@color/color_ff0371f4"
                     android:textSize="@dimen/sp_19"
                     android:textStyle="bold" />
