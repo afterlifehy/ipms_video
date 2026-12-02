@@ -20,7 +20,8 @@ data class OrderBean(
     val parkingNo: String,
     val startTime: String,
     val streetName: String,
-    val paidAmount: String
+    val paidAmount: String,
+    val orderType:String?
 ) : Parcelable {
     init {
         if (duration2.isEmpty()) {

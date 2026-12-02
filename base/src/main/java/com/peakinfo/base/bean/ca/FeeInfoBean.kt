@@ -20,5 +20,6 @@ data class FeeInfoBean(
     val dueMoney: Long?,
     val prepayMoney: Long?,
     val payMoney: Long?,
-    val expiredTime: Long?
+    val expiredTime: Long?,
+    val orderType:String?
 ) : Parcelable

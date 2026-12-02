@@ -79,7 +79,7 @@
         <TextView
             android:id="@+id/tv_startTime"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/dp_38"
+            android:layout_height="wrap_content"
             android:ellipsize="end"
             android:gravity="center_vertical"
             android:maxLines="1"
@@ -88,25 +88,55 @@
         <TextView
             android:id="@+id/tv_parkingTime"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/dp_38"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_13"
             android:ellipsize="end"
             android:gravity="center_vertical"
             android:maxLines="1"
             tools:text="在停时间：59分钟" />
 
         <TextView
-            android:id="@+id/tv_paidAmount"
+            android:id="@+id/tv_orderType"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/dp_38"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_13"
             android:ellipsize="end"
             android:gravity="center_vertical"
             android:maxLines="1"
-            tools:text="已付金额：15.00元" />
+            tools:text="订单类型：免费" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_13">
+
+            <TextView
+                android:id="@+id/tv_paidAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:ellipsize="end"
+                android:gravity="center_vertical"
+                android:maxLines="1"
+                tools:text="已付金额：15.00元" />
+
+            <TextView
+                android:id="@+id/tv_printNotice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="打印告知书"
+                android:textColor="@color/color_ff0371f4"
+                android:textSize="@dimen/sp_19" />
+        </FrameLayout>
 
         <TextView
             android:id="@+id/tv_monthPay"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/dp_38"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_13"
             android:ellipsize="end"
             android:gravity="center_vertical"
             android:maxLines="1"
@@ -115,25 +145,42 @@
         <TextView
             android:id="@+id/tv_pendingFee"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/dp_38"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_13"
             android:ellipsize="end"
             android:gravity="center_vertical"
             android:maxLines="1"
             tools:text="待缴费用：15.00元" />
 
-        <TextView
-            android:id="@+id/tv_freePark"
-            android:layout_width="wrap_content"
-            android:layout_height="@dimen/dp_38"
-            android:ellipsize="end"
-            android:gravity="center_vertical"
-            android:maxLines="1"
-            tools:text="剩余免费短停次数：1次" />
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/dp_13"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tv_freePark"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:gravity="center_vertical"
+                android:maxLines="1"
+                tools:text="剩余免费短停次数：1次" />
+
+            <TextView
+                android:id="@+id/tv_freeParkDetail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical|end"
+                android:text="查看记录"
+                android:textColor="@color/color_ff0371f4"
+                android:textSize="@dimen/sp_19" />
+        </FrameLayout>
 
         <TextView
             android:id="@+id/tv_orderAmount"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/dp_38"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_13"
             android:ellipsize="end"
             android:gravity="center_vertical"
             android:maxLines="1"
@@ -142,6 +189,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_13"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -155,7 +203,7 @@
             <com.aries.ui.view.radius.RadiusRelativeLayout
                 android:id="@+id/rrl_arrears"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/dp_47"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/dp_13"
                 android:paddingStart="@dimen/dp_10"
                 android:paddingEnd="@dimen/dp_10"
@@ -187,60 +235,6 @@
                     android:textSize="@dimen/sp_19"
                     tools:text="15.00元" />
             </com.aries.ui.view.radius.RadiusRelativeLayout>
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/dp_47"
-            android:layout_marginTop="@dimen/dp_10"
-            android:orientation="horizontal">
-
-            <com.aries.ui.view.radius.RadiusFrameLayout
-                android:id="@+id/rfl_printNotice"
-                android:layout_width="@dimen/dp_0"
-                android:layout_height="match_parent"
-                android:layout_marginEnd="@dimen/dp_6"
-                android:layout_weight="1"
-                app:rv_backgroundColor="@color/white"
-                app:rv_radius="@dimen/dp_7"
-                app:rv_strokeColor="@color/color_ff0371f4"
-                app:rv_strokeWidth="@dimen/dp_1">
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:drawableStart="@mipmap/ic_notice"
-                    android:drawablePadding="@dimen/dp_5"
-                    android:gravity="center"
-                    android:text="@string/告知书"
-                    android:textColor="@color/color_ff0371f4"
-                    android:textSize="@dimen/sp_19"
-                    android:textStyle="bold" />
-            </com.aries.ui.view.radius.RadiusFrameLayout>
-
-            <com.aries.ui.view.radius.RadiusFrameLayout
-                android:layout_width="@dimen/dp_0"
-                android:visibility="invisible"
-                android:layout_height="match_parent"
-                android:layout_marginStart="@dimen/dp_6"
-                android:layout_weight="1"
-                app:rv_backgroundColor="@color/white"
-                app:rv_radius="@dimen/dp_7"
-                app:rv_strokeColor="@color/color_ff0371f4"
-                app:rv_strokeWidth="@dimen/dp_1">
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:drawableStart="@mipmap/ic_prepay"
-                    android:drawablePadding="@dimen/dp_5"
-                    android:gravity="center"
-                    android:textColor="@color/color_ff0371f4"
-                    android:textSize="@dimen/sp_19"
-                    android:textStyle="bold" />
-            </com.aries.ui.view.radius.RadiusFrameLayout>
         </LinearLayout>
     </com.aries.ui.view.radius.RadiusLinearLayout>
 

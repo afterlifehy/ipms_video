@@ -15,5 +15,6 @@ data class ParkingSpaceBean(
     val tradeNo: String,
     val historyCount: Int,
     val historySum: Double,
-    val monthPay:Long
+    val monthPay:Long,
+    val orderType:String
 )

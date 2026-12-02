@@ -50,15 +50,9 @@ import org.greenrobot.eventbus.ThreadMode
 
 @Route(path = ARouterMap.CA_PARKING_SPACE)
 class CAParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityParkingSpaceBinding>(), OnClickListener {
-    val sizes = intArrayOf(19, 19)
-    val sizes2 = intArrayOf(19, 19, 19)
+    val sizes = intArrayOf(18, 18)
     val colors = intArrayOf(com.peakinfo.base.R.color.color_ff666666, com.peakinfo.base.R.color.color_ff1a1a1a)
     val colors2 = intArrayOf(com.peakinfo.base.R.color.color_ff666666, com.peakinfo.base.R.color.color_fff70f0f)
-    val colors3 = intArrayOf(
-        com.peakinfo.base.R.color.color_ff666666,
-        com.peakinfo.base.R.color.color_ff1a1a1a,
-        com.peakinfo.base.R.color.color_ff0371f4
-    )
     val styles = arrayOf(TextStyle.NORMAL, TextStyle.BOLD)
 
     var paymentQrDialog: PaymentQrDialog? = null
@@ -116,8 +110,8 @@ class CAParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityPar
         binding.rrlArrears.setOnClickListener(this)
         binding.rflOnSitePayment.setOnClickListener(this)
         binding.rflAbnormalReport.setOnClickListener(this)
-        binding.rflPrintNotice.setOnClickListener(this)
-        binding.tvFreePark.setOnClickListener(this)
+        binding.tvPrintNotice.setOnClickListener(this)
+        binding.tvFreeParkDetail.setOnClickListener(this)
     }
 
     override fun initData() {
@@ -162,14 +156,14 @@ class CAParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityPar
                 }
             }
 
-            R.id.tv_freePark -> {
+            R.id.tv_freeParkDetail -> {
                 ARouter.getInstance().build(ARouterMap.CA_FREE_PARK_RECORD).withString(ARouterMap.FREE_PARK_CARLICENSE, carLicense)
                     .withString(ARouterMap.FREE_PARK_BUSINESS_ID, feeInfo.businessId)
                     .withString(ARouterMap.FREE_PARK_CAR_COLOR, feeInfo.plateColor.toString())
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).navigation()
             }
 
-            R.id.rfl_printNotice -> {
+            R.id.tv_printNotice -> {
                 var rxPermissions = RxPermissions(this@CAParkingSpaceActivity)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     rxPermissions.request(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN).subscribe {
@@ -254,6 +248,14 @@ class CAParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityPar
                 val strings6 = arrayOf(i18N(com.peakinfo.base.R.string.订单总额), "${AppUtil.keepNDecimal(it.dueMoney!! / 100.00, 2)}元")
                 binding.tvOrderAmount.text = AppUtil.getSpan(strings6, sizes, colors)
 
+                var string7 = when (it?.orderType) {
+                    "0" -> arrayOf("订单类型：", "短时免费停车")
+                    "2" -> arrayOf("订单类型：", "补费")
+                    "9" -> arrayOf("订单类型：", "订单审核中")
+                    else -> arrayOf("订单类型：", "补费")
+                }
+                binding.tvOrderType.text = AppUtil.getSpan(string7, sizes, colors)
+
                 amountPending = it.payMoney!!
             }
             owemoneyLiveData.observe(this@CAParkingSpaceActivity) {
@@ -263,8 +265,8 @@ class CAParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityPar
                 binding.tvArrearsAmount.text = "${AppUtil.keepNDecimal(oweMoney / 100.00, 2)}元"
             }
             freeParkLiveData.observe(this@CAParkingSpaceActivity) {
-                val strings = arrayOf("剩余免费短停次数：", "${it.remain}次", "  查看记录")
-                binding.tvFreePark.text = AppUtil.getSpan(strings, sizes2, colors3)
+                val strings = arrayOf("剩余免费短停次数：", "${it.remain}次")
+                binding.tvFreePark.text = AppUtil.getSpan(strings, sizes, colors)
             }
             payonspotLiveData.observe(this@CAParkingSpaceActivity) {
                 dismissProgressDialog()

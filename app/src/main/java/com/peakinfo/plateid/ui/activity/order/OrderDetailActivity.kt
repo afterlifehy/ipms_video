@@ -105,6 +105,14 @@ class OrderDetailActivity : VbBaseActivity<OrderDetailViewModel, ActivityOrderDe
         binding.tvStartTime.text = AppUtil.getSpan(strings4, sizes2, colors2)
         val strings5 = arrayOf(i18N(com.peakinfo.base.R.string.出场) + "：", order?.endTime.toString())
         binding.tvEndTime.text = AppUtil.getSpan(strings5, sizes2, colors2)
+        val type= when (order?.orderType) {
+            "0" -> "短时免费停车"
+            "2" -> "补费"
+            "9" -> "订单审核中"
+            else -> "补费"
+        }
+        val strings8 = arrayOf("类型：", type)
+        binding.tvOrderType.text = AppUtil.getSpan(strings8, sizes2, colors2)
         val strings6 = arrayOf(i18N(com.peakinfo.base.R.string.时长) + "：", AppUtil.millisToDate(order?.duration2!!.toLong() * 1000L))
         binding.tvTotalTime.text = AppUtil.getSpan(strings6, sizes2, colors2)
         val strings7 = arrayOf(i18N(com.peakinfo.base.R.string.总额) + "：", order?.amount.toString() + "元")
