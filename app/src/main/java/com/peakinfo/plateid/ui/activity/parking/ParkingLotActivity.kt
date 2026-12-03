@@ -227,7 +227,7 @@ class ParkingLotActivity : VbBaseActivity<ParkingLotViewModel, ActivityParkingLo
                     val param = HashMap<String, Any>()
                     val jsonobject = JSONObject()
                     jsonobject["loginName"] = loginName
-                    jsonobject["streetNo"] = currentStreet?.streetNo
+                    jsonobject["streetNo"] = tempStreet?.streetNo
                     jsonobject["longitude"] = longitude
                     jsonobject["latitude"] = latitude
                     jsonobject["imei"] = Constant.imei

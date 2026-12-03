@@ -343,6 +343,8 @@ class MainActivity : VbBaseActivity<MainViewModel, ActivityMainBinding>(), OnCli
         super.startObserve()
         mViewModel.apply {
             logoutLiveData.observe(this@MainActivity) {
+                Constant.APP_ID = tempStreet!!.appId
+                Constant.PASSWORD = tempStreet!!.password
                 runBlocking {
                     PreferencesDataStore(BaseApplication.instance()).putString(PreferencesKeys.token, "")
                     val loginName = PreferencesDataStore(BaseApplication.instance()).getString(PreferencesKeys.account)
